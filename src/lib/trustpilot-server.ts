@@ -380,9 +380,11 @@ class TrustpilotServerClient {
         url.searchParams.set('stars', stars.join(','));
       }
 
-      if (params.sort) {
-        url.searchParams.set('sort', params.sort);
-      }
+      // Do NOT forward `sort` upstream. Trustpilot's _next/data endpoint only
+      // accepts its own sort values (e.g. "recency"); anything else ("latest",
+      // "rating") triggers a __N_REDIRECT that resets EVERY filter — including
+      // `stars` — so reviews come back unfiltered. Upstream's default order is
+      // newest-first, which is what "latest" means anyway.
 
       console.log(`[TrustpilotServer] Making request to: ${url.toString()}`);
 
