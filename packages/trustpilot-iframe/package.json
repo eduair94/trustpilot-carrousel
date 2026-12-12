@@ -1,6 +1,6 @@
 {
   "name": "trustpilot-iframe-widget",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Easy-to-use Trustpilot iframe widget with automatic resizing and CDN support",
   "main": "dist/index.js",
